@@ -1,0 +1,39 @@
+{
+  "Users": [
+    {
+      "Id": 1,
+      "Username": "Test",
+      "Email": "test@test.com",
+      "PasswordHash": "jR8fXiisczr7HM7LuMTSoEUSAgXHQ93h1s5bL5mOdEmHn3JM",
+      "Role": 1,
+      "StoreName": "Stu",
+      "CreatedDate": "2026-04-08T20:40:14.9579691+05:45"
+    }
+  ],
+  "Products": [
+    {
+      "Id": 1,
+      "Name": "The Midnight Felt",
+      "Description": "A masterclass in structure. Hand-blocked midnight rabbit felt with a clinical silk finish.",
+      "Price": 450.0,
+      "ImageUrl": "https://images.unsplash.com/photo-1514327605112-b887c0e61c0a?auto=format&fit=crop&q=80",
+      "Category": "FEDORAS",
+      "Subtitle": "Stiff Brim Fedora",
+      "IsFeatured": true,
+      "SellerId": 0,
+      "CreatedDate": "0001-01-01T00:00:00"
+    },
+    {
+      "Id": 2,
+      "Name": "Artisan Straw",
+      "Description": "Breezy elegance. Grade 20 Montecristi weave for the ultimate summer statement.",
+      "Price": 380.0,
+      "ImageUrl": "https://images.unsplash.com/photo-1575425186775-b8de9fa227e2?auto=format&fit=crop&q=80",
+      "Category": "PANAMAS",
+      "Subtitle": "Woven Panama",
+      "IsFeatured": true,
+      "SellerId": 0,
+      "CreatedDate": "0001-01-01T00:00:00"
+    }
+  ]
+}

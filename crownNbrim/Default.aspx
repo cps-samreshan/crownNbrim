@@ -15,86 +15,100 @@
 
         <!-- Massive Serif Text Overlaid -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-            <h1 class="font-display text-5xl md:text-8xl lg:text-[10rem] font-bold text-center tracking-tighter text-crown-charcoal/20 select-none">
+            <h1 class="font-display text-5xl md:text-8xl lg:text-[10rem] font-bold text-center tracking-tighter text-crown-charcoal/20 select-none uppercase">
                 THE<br />FORMAL<br />COLLECTION
             </h1>
         </div>
 
         <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
-            <p class="font-display italic text-sm md:text-base tracking-widest text-crown-charcoal/60 uppercase">Discover Quiet Luxury</p>
+            <p class="font-display italic text-sm md:text-base tracking-widest text-crown-charcoal/60 uppercase">Elevated Essentials for the Modern Head</p>
         </div>
     </section>
 
-    <!-- Text-Based Category Navigation (Horizontal Scroll) -->
-    <nav class="max-w-7xl mx-auto px-4 py-12 flex overflow-x-auto border-b border-crown-charcoal/10 hide-scrollbar space-x-12">
-        <a href="#" class="font-display font-medium text-lg text-crown-charcoal hover:text-crown-cyan border-b-2 border-transparent hover:border-crown-cyan transition-all whitespace-nowrap px-2">ALL</a>
-        <a href="#" class="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2">SNAPBACKS</a>
-        <a href="#" class="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2">FEDORAS</a>
-        <a href="#" class="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2">BEANIES</a>
-        <a href="#" class="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2">PANAMAS</a>
-    </nav>
+    <asp:UpdatePanel ID="UpdatePanelProducts" runat="server">
+        <ContentTemplate>
+            <!-- Text-Based Category Navigation (Horizontal Scroll) -->
+            <nav class="max-w-7xl mx-auto px-4 py-12 flex overflow-x-auto border-b border-crown-charcoal/10 hide-scrollbar space-x-12">
+                <asp:LinkButton runat="server" OnClick="CategoryFilter_Click" CommandArgument="ALL" CssClass="font-display font-medium text-lg text-crown-charcoal hover:text-crown-cyan border-b-2 border-transparent hover:border-crown-cyan transition-all whitespace-nowrap px-2 uppercase">all</asp:LinkButton>
+                <asp:LinkButton runat="server" OnClick="CategoryFilter_Click" CommandArgument="SNAPBACKS" CssClass="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2 uppercase">snapbacks</asp:LinkButton>
+                <asp:LinkButton runat="server" OnClick="CategoryFilter_Click" CommandArgument="FEDORAS" CssClass="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2 uppercase">fedoras</asp:LinkButton>
+                <asp:LinkButton runat="server" OnClick="CategoryFilter_Click" CommandArgument="BEANIES" CssClass="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2 uppercase">beanies</asp:LinkButton>
+                <asp:LinkButton runat="server" OnClick="CategoryFilter_Click" CommandArgument="PANAMAS" CssClass="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2 uppercase">panamas</asp:LinkButton>
+            </nav>
 
-    <!-- Featured Grid (2-Column Minimalist) -->
-    <section class="max-w-7xl mx-auto px-4 py-16">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20">
-            <!-- Example Product Item 1 -->
-            <div class="group relative flex flex-col pt-12 cursor-pointer">
-                <div class="relative w-full aspect-[4/3] mb-6 flex items-center justify-center">
-                    <div class="absolute inset-0 bg-white shadow-[0_35px_60px_-15px_rgba(0,0,0,0.05)] rounded-3xl group-hover:shadow-[0_45px_65px_-15px_rgba(0,0,0,0.1)] transition-shadow duration-500"></div>
-                     <div class="relative z-10 w-32 h-32 md:w-48 md:h-48 bg-crown-cream rounded-full drop-shadow-xl flex items-center justify-center group-hover:-translate-y-4 group-hover:scale-105 transition-all duration-700 ease-out border border-crown-charcoal/5">
-                         <span class="font-display italic text-crown-charcoal/30">C&amp;B</span>
-                     </div>
-                    <!-- Minimal Heart Icon (Wishlist) -->
-                    <button type="button" class="absolute top-6 right-6 z-20 text-crown-charcoal/20 hover:text-crown-crimson transition-colors md:opacity-0 group-hover:opacity-100">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                    </button>
-                     <!-- Quick Add to Cart minimal button -->
-                    <asp:LinkButton runat="server" OnClick="AddToCart_Click" CommandArgument="1|Classic Fedora|180.00" CssClass="w-10 h-10 absolute bottom-6 right-6 z-20 md:opacity-0 group-hover:opacity-100 transition-opacity bg-crown-charcoal text-crown-cream rounded-full flex items-center justify-center hover:bg-crown-crimson shadow-lg shadow-crown-charcoal/20" aria-label="Add to cart"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 4v16m8-8H4"/></svg></asp:LinkButton>
+            <!-- Featured Grid (2-Column Minimalist) -->
+            <section class="max-w-7xl mx-auto px-4 py-24">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-32">
+                    <asp:Repeater ID="ProductRepeater" runat="server">
+                        <ItemTemplate>
+                            <div class="group relative flex flex-col">
+                                <!-- Full Bleed Image Container -->
+                                <a href='<%# "ProductDetails.aspx?id=" + Eval("Id") %>' class="relative block w-full aspect-[5/6] mb-10 overflow-hidden bg-[#F9F8F6] rounded-sm group-hover:shadow-[0_60px_90px_-20px_rgba(0,0,0,0.12)] transition-all duration-[1.2s] ease-[cubic-bezier(0.19,1,0.22,1)]">
+                                    <img src='<%# Eval("ImageUrl") %>' alt='<%# Eval("Name") %>' class="w-full h-full object-cover scale-100 group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.19,1,0.22,1)]" />
+                                    
+                                    <!-- Overlay Gradient for Depth -->
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-60"></div>
+                                    
+                                    <!-- Premium Floating Add-to-Bag (Hidden by default) -->
+                                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 pointer-events-none">
+                                        <asp:LinkButton runat="server" OnClick="AddToCart_Click" CommandArgument='<%# Eval("Id") %>' 
+                                                       OnClientClick="showAddedFeedback(this)" 
+                                                       CssClass="pointer-events-auto flex items-center space-x-3 px-8 py-4 bg-white/90 backdrop-blur-md text-crown-charcoal rounded-full shadow-2xl hover:bg-crown-charcoal hover:text-white transition-all duration-300 translate-y-4 group-hover:translate-y-0">
+                                            <span class="text-[10px] font-bold tracking-[0.2em] uppercase">Add to My Bag</span>
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                        </asp:LinkButton>
+                                    </div>
+                            <div class="bg-white p-8 group relative flex flex-col items-start space-y-12 hover:bg-[#F4F4F4] transition-colors duration-300">
+                                <a href='<%# "ProductDetails.aspx?id=" + Eval("Id") %>' class="w-full aspect-square relative bg-[#F4F4F4] p-4">
+                                    <img src='<%# Eval("ImageUrl") %>' 
+                                         class="w-full h-full object-contain mix-blend-multiply transition-transform duration-700 group-hover:scale-105" 
+                                         alt='<%# Eval("Name") %>' />
+                                </a>
+                                
+                                <div class="w-full space-y-4">
+                                    <div class="space-y-1">
+                                        <p class="productive-label text-[10px] text-black/30"><%# Eval("Category") %></p>
+                                        <h3 class="text-sm font-bold uppercase tracking-widest text-black underline-offset-4 group-hover:underline"><%# Eval("Name") %></h3>
+                                    </div>
+                                    <div class="flex justify-between items-center pt-4 border-t border-[#E0E0E0]">
+                                        <span class="text-sm font-bold"><%# Eval("Price", "{0:C}") %></span>
+                                        <asp:LinkButton ID="AddToCartBtn" runat="server" OnClick="AddToCart_Click" CommandArgument='<%# Eval("Id") %>'
+                                                       CssClass="text-[10px] font-bold uppercase tracking-widest bg-black text-white px-4 py-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            Command
+                                        </asp:LinkButton>
+                                    </div>
+                                </div>
+                            </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </div>
-                <!-- Product Info -->
-                <div class="flex justify-between items-start">
-                    <div>
-                        <h3 class="font-display font-medium text-xl md:text-2xl text-crown-charcoal mb-1">Classic Fedora</h3>
-                        <p class="font-sans text-sm text-crown-charcoal/60 uppercase tracking-widest">Wide Brim • Wool Felt</p>
-                    </div>
-                    <span class="font-sans font-medium text-lg tabular-nums">$ 180.00</span>
-                </div>
-            </div>
+            </ContentTemplate>
+        </asp:UpdatePanel>
+    </div>
 
-            <!-- Example Product Item 2 -->
-            <div class="group relative flex flex-col pt-12 cursor-pointer">
-                <div class="relative w-full aspect-[4/3] mb-6 flex items-center justify-center">
-                    <div class="absolute inset-0 bg-white shadow-[0_35px_60px_-15px_rgba(0,0,0,0.05)] rounded-3xl group-hover:shadow-[0_45px_65px_-15px_rgba(0,0,0,0.1)] transition-shadow duration-500"></div>
-                     <div class="relative z-10 w-32 h-32 md:w-48 md:h-48 bg-crown-cream rounded-full drop-shadow-xl flex items-center justify-center group-hover:-translate-y-4 group-hover:scale-105 transition-all duration-700 ease-out border border-crown-charcoal/5">
-                         <span class="font-display italic text-crown-charcoal/30">C&amp;B</span>
-                     </div>
-                    <!-- Minimal Heart Icon (Wishlist) -->
-                    <button type="button" class="absolute top-6 right-6 z-20 text-crown-charcoal/20 hover:text-crown-crimson transition-colors md:opacity-0 group-hover:opacity-100">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                    </button>
-                    <asp:LinkButton runat="server" OnClick="AddToCart_Click" CommandArgument="2|Modern Snapback|45.00" CssClass="w-10 h-10 absolute bottom-6 right-6 z-20 md:opacity-0 group-hover:opacity-100 transition-opacity bg-crown-charcoal text-crown-cream rounded-full flex items-center justify-center hover:bg-crown-crimson shadow-lg shadow-crown-charcoal/20" aria-label="Add to cart"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 4v16m8-8H4"/></svg></asp:LinkButton>
-                </div>
-                <!-- Product Info -->
-                <div class="flex justify-between items-start">
-                    <div>
-                        <h3 class="font-display font-medium text-xl md:text-2xl text-crown-charcoal mb-1">Modern Snapback</h3>
-                        <p class="font-sans text-sm text-crown-charcoal/60 uppercase tracking-widest">Flat Brim • Canvas</p>
-                    </div>
-                    <span class="font-sans font-medium text-lg tabular-nums">$ 45.00</span>
-                </div>
-            </div>
-            
-        </div>
-    </section>
-
-    <!-- Inline style for hiding the scrollbar physically -->
+    <!-- Feedback Styles & Scripts -->
     <style>
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    @keyframes subtle-fade-in {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .animate-in { animation: subtle-fade-in 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards; }
     </style>
+
+    <script>
+        function showAddedFeedback(btn) {
+            // Subtle button animation feedback
+            btn.innerHTML = '<span class="text-[10px] font-bold tracking-[0.2em] uppercase">Added to Bag</span>';
+            btn.classList.add('bg-crown-charcoal', 'text-white');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="text-[10px] font-bold tracking-[0.2em] uppercase">Add to My Bag</span>' + 
+                              '<svg class="w-4 h-4 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 4v16m8-8H4"/></svg>';
+                btn.classList.remove('bg-crown-charcoal', 'text-white');
+            }, 2000);
+        }
+    </script>
 </asp:Content>

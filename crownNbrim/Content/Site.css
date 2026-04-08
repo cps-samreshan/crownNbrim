@@ -3,7 +3,5 @@
 @import 'tailwindcss/utilities';
 
 @layer utilities {
-    .bg-wavy-split {
-        background: radial-gradient(circle at top right, #FFFFFF 0%, #F7F5F0 100%);
-    }
+    /* Custom monochrome utilities could go here */
 }

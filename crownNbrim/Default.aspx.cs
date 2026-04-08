@@ -4,6 +4,8 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using crownNbrim.Models;
+using crownNbrim.Services;
 
 namespace crownNbrim
 {
@@ -11,45 +13,61 @@ namespace crownNbrim
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                BindProducts();
+            }
+        }
 
+        private void BindProducts(string category = "ALL")
+        {
+            var products = DbHelper.GetProductsByCategory(category);
+            ProductRepeater.DataSource = products;
+            ProductRepeater.DataBind();
+        }
+
+        protected void CategoryFilter_Click(object sender, EventArgs e)
+        {
+            LinkButton btn = (LinkButton)sender;
+            string category = btn.CommandArgument;
+            BindProducts(category);
+            
+            // Note: Since this is inside an UpdatePanel (which we will add), it will be smooth.
         }
 
         protected void AddToCart_Click(object sender, EventArgs e)
         {
             LinkButton btn = (LinkButton)sender;
-            string arg = btn.CommandArgument;
-            string[] args = arg.Split('|');
-            int id = int.Parse(args[0]);
-            string name = args[1];
-            decimal price = decimal.Parse(args[2]);
-
-            var cart = GetCart();
-            var item = cart.FirstOrDefault(i => i.ProductId == id);
-            if (item != null)
+            int productId = int.Parse(btn.CommandArgument);
+            
+            var product = DbHelper.GetProductById(productId);
+            if (product != null)
             {
-                item.Quantity++;
-            }
-            else
-            {
-                cart.Add(new CartItem
+                var cart = Session["Cart"] as List<CartItem> ?? new List<CartItem>();
+                var item = cart.FirstOrDefault(i => i.ProductId == productId);
+                
+                if (item != null)
                 {
-                    ProductId = id,
-                    ProductName = name,
-                    Price = price,
-                    Quantity = 1
-                });
-            }
-            Session["Cart"] = cart;
-            Response.Redirect("Cart.aspx");
-        }
+                    item.Quantity++;
+                }
+                else
+                {
+                    cart.Add(new CartItem
+                    {
+                        ProductId = product.Id,
+                        ProductName = product.Name,
+                        Price = product.Price,
+                        Quantity = 1,
+                        ImageUrl = product.ImageUrl
+                    });
+                }
+                
+                Session["Cart"] = cart;
 
-        private List<CartItem> GetCart()
-        {
-            if (Session["Cart"] == null)
-            {
-                Session["Cart"] = new List<CartItem>();
+                // Update Master Page UI
+                var master = (SiteMaster)this.Master;
+                master.UpdateCartUI();
             }
-            return (List<CartItem>)Session["Cart"];
         }
     }
 }

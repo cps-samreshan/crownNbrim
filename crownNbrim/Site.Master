@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="crownNbrim.SiteMaster" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="crownNbrim.SiteMaster" %>
 
 <!DOCTYPE html>
 
@@ -23,64 +23,227 @@
     <webopt:bundlereference runat="server" path="~/Content/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
+    <style>
+        /* Carbon Design Foundation */
+        :root {
+            --spacing-01: 0.125rem; /* 2px */
+            --spacing-02: 0.25rem;   /* 4px */
+            --spacing-03: 0.5rem;    /* 8px */
+            --spacing-04: 0.75rem;   /* 12px */
+            --spacing-05: 1rem;      /* 16px */
+            --spacing-06: 1.5rem;    /* 24px */
+            --spacing-07: 2rem;      /* 32px */
+            --spacing-08: 3rem;      /* 48px */
+            --spacing-09: 4rem;      /* 64px */
+            --spacing-10: 6rem;      /* 96px */
+            
+            --layer-01: #FFFFFF;
+            --layer-02: #F4F4F4;
+            --border-01: #E0E0E0;
+        }
+
+        body { 
+            overflow-x: hidden; 
+            font-family: 'Inter', sans-serif;
+            background-color: var(--layer-01);
+            color: #161616;
+        }
+        
+        /* Interactive Elements */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #000000;
+            color: #FFFFFF;
+            padding: var(--spacing-05) var(--spacing-07);
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s cubic-bezier(0.2, 0, 0.38, 0.9);
+            min-height: 3rem;
+            width: 100%;
+        }
+        .btn-primary:hover { background-color: #393939; }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--spacing-05);
+            font-size: 0.875rem;
+            color: #000000;
+            border: 1px solid var(--border-01);
+            transition: all 0.2s;
+        }
+        .btn-ghost:hover { background-color: var(--layer-02); }
+
+        /* Typography */
+        .expressive-h1 { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 700; line-height: 0.9; }
+        .productive-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #525252; }
+        
+        /* Systematic Form Inputs */
+        .carbon-input {
+            width: 100%;
+            padding: var(--spacing-05) var(--spacing-06);
+            background-color: var(--layer-02);
+            border: none;
+            border-bottom: 1px solid #393939;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            transition: all 0.2s cubic-bezier(0.2, 0, 0.38, 0.9);
+            outline: none;
+        }
+        .carbon-input:focus {
+            background-color: #E0E0E0;
+            border-bottom: 2px solid #000000;
+        }
+
+        /* Global Progress Overlay */
+        .system-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--border-01);
+            z-index: 1000;
+            overflow: hidden;
+        }
+        .system-loader-inner {
+            height: 100%;
+            background-color: #000000;
+            width: 30%;
+            animation: loading-bar 2s infinite linear;
+        }
+        @keyframes loading-bar {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(400%); }
+        }
+
+        /* Utility for hiding cart physically */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%; 
+            width: 100%;
+            max-width: 480px; 
+            height: 100vh;
+            background: #FFFFFF;
+            z-index: 100;
+            transition: transform 0.4s cubic-bezier(0.2, 0, 0.38, 0.9);
+            border-left: 1px solid var(--border-01);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-drawer.active {
+            transform: translateX(-100%);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+        .overlay.active { opacity: 1; pointer-events: auto; }
+    </style>
 </head>
-<body class="font-sans text-crown-charcoal bg-crown-cream antialiased selection:bg-crown-cyan selection:text-crown-charcoal">
+<body class="font-sans text-black bg-white antialiased">
     <form runat="server">
         <asp:ScriptManager runat="server">
             <Scripts>
-                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
-                <%--Framework Scripts--%>
+                <%-- Framework and Site Scripts --%>
                 <asp:ScriptReference Name="MsAjaxBundle" />
                 <asp:ScriptReference Name="jquery" />
                 <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
                 <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
-                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
-                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
-                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
-                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
-                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
-                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
                 <asp:ScriptReference Name="WebFormsBundle" />
-                <%--Site Scripts--%>
             </Scripts>
         </asp:ScriptManager>
 
-        <!-- Frosted Glass Sticky Navigation -->
-        <header class="fixed top-0 w-full z-50 backdrop-blur-md bg-white/30 border-b border-white/20 transition-all duration-300">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-20">
-                    
-                    <!-- Left: Minimalist Hamburger (Mobile/Desktop) -->
-                    <div class="flex items-center">
-                        <button type="button" class="p-2 -ml-2 text-crown-charcoal hover:text-crown-crimson transition-colors" aria-label="Menu">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                        </button>
-                        <!-- Desktop Nav Links -->
-                        <nav class="hidden md:flex ml-8 space-x-8">
-                            <a runat="server" href="~/" class="text-sm font-medium tracking-wide hover:text-crown-cyan transition-colors">SHOP ALL</a>
-                            <a runat="server" href="~/" class="text-sm font-medium tracking-wide hover:text-crown-cyan transition-colors">FEDORAS</a>
-                            <a runat="server" href="~/CustomHat" class="text-sm font-bold tracking-wide text-crown-charcoal hover:text-crown-cyan transition-colors underline decoration-crown-crimson decoration-2 underline-offset-4">BESPOKE / CUSTOM</a>
-                        </nav>
-                    </div>
+        <!-- Robust Global Loader -->
+        <asp:UpdateProgress ID="GlobalProgress" runat="server">
+            <ProgressTemplate>
+                <div class="system-loader">
+                    <div class="system-loader-inner"></div>
+                </div>
+            </ProgressTemplate>
+        </asp:UpdateProgress>
 
-                    <!-- Center: Serif Logo -->
-                    <div class="flex-shrink-0 flex items-center justify-center absolute left-1/2 -translate-x-1/2">
-                        <a runat="server" href="~/" class="font-display text-2xl md:text-3xl font-bold tracking-tight">
-                            CROWN <span class="text-crown-cyan px-1">&amp;</span> BRIM
-                        </a>
-                    </div>
+        <!-- Systematic Header -->
+        <header class="fixed top-0 w-full z-50 bg-white border-b border-[#E0E0E0] h-16 flex items-center">
+            <div class="max-w-[1600px] w-full mx-auto px-4 md:px-8 flex justify-between items-center">
+                
+                <!-- Brand -->
+                <a runat="server" href="~/" class="flex items-center space-x-3">
+                    <span class="font-display text-xl font-bold tracking-tighter">CROWN &amp; BRIM</span>
+                    <span class="hidden md:block w-px h-6 bg-[#E0E0E0]"></span>
+                    <span class="hidden md:block productive-label">L'Atelier</span>
+                </a>
 
-                        <!-- Right: Shopping Bag -->
-                    <div class="flex items-center space-x-4">
-                        <a runat="server" href="~/Cart.aspx" class="p-2 -mr-2 text-crown-charcoal hover:text-crown-crimson transition-colors relative group" aria-label="Cart">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                            </svg>
-                            <span class="absolute top-1 right-1 w-2 h-2 bg-crown-crimson rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                        </a>
-                    </div>
+                <!-- Main Nav -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a runat="server" href="~/" class="text-sm font-medium hover:underline underline-offset-8">Collections</a>
+                    <a runat="server" href="~/CustomHat" class="text-sm font-medium hover:underline underline-offset-8">Bespoke</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center space-x-6">
+                    <asp:UpdatePanel ID="UpdatePanelNav" runat="server" UpdateMode="Conditional">
+                        <ContentTemplate>
+                            <div class="flex items-center space-x-4">
+                                <asp:PlaceHolder ID="GuestNav" runat="server">
+                                    <nav class="flex items-center space-x-4 mr-4">
+                                        <a runat="server" href="~/Account/Login.aspx" class="text-xs font-semibold hover:text-[#525252]">Login</a>
+                                        <a runat="server" href="~/Account/Register.aspx" class="text-xs font-bold bg-black text-white px-4 py-2 hover:bg-[#393939] transition-all">Join</a>
+                                    </nav>
+                                </asp:PlaceHolder>
+                                
+                                <asp:PlaceHolder ID="UserNav" runat="server" Visible="false">
+                                    <div class="flex items-center space-x-6">
+                                        <asp:PlaceHolder ID="SellerNav" runat="server" Visible="false">
+                                            <a href="/Seller/Dashboard" class="text-[10px] productive-label text-black border border-black px-3 py-1.5 hover:bg-black hover:text-white transition-all">Atelier Console</a>
+                                        </asp:PlaceHolder>
+                                        <div class="relative group">
+                                            <button type="button" class="text-xs font-semibold flex items-center space-x-2 py-2">
+                                                <span>Account</span>
+                                                <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                            </button>
+                                            <div class="absolute right-0 top-full pt-2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all pointer-events-none group-hover:pointer-events-auto z-[60]">
+                                                <div class="bg-white border border-[#E0E0E0] shadow-2xl p-6 min-w-[200px] space-y-4">
+                                                    <div class="border-b border-[#E0E0E0] pb-3 mb-3">
+                                                        <p class="productive-label text-[10px] mb-1">Authenticated As</p>
+                                                        <p class="text-sm font-bold truncate text-black"><asp:Literal ID="NavUsername" runat="server"></asp:Literal></p>
+                                                    </div>
+                                                    <nav class="flex flex-col space-y-2">
+                                                        <a href="/Account/Orders" class="text-xs hover:underline decoration-black">Order Archive</a>
+                                                        <asp:LinkButton ID="LogoutBtn" runat="server" OnClick="Logout_Click" CssClass="text-xs text-red-600 hover:underline">Sign Out</asp:LinkButton>
+                                                    </nav>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </asp:PlaceHolder>
+                            </div>
+                        </ContentTemplate>
+                    </asp:UpdatePanel>
+
+                    <button type="button" onclick="toggleCart()" class="relative p-2 hover:bg-[#F4F4F4]">
+                        <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <asp:UpdatePanel ID="UpdatePanelBag" runat="server" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <asp:Panel ID="BagBadge" runat="server" CssClass="absolute top-0 right-0 bg-black text-white w-4 h-4 flex items-center justify-center text-[10px] font-bold">
+                                    <asp:Literal ID="BagCountLiteral" runat="server" Text="0"></asp:Literal>
+                                </asp:Panel>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </button>
                 </div>
             </div>
         </header>
@@ -90,21 +253,104 @@
             </asp:ContentPlaceHolder>
         </main>
 
-        <!-- Minimalist Footer -->
-        <footer class="bg-crown-charcoal text-crown-cream py-12 mt-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-6 md:mb-0">
-                    <span class="font-display text-xl font-bold">CROWN &amp; BRIM</span>
-                    <p class="text-sm text-crown-cream/60 mt-2">&copy; <%: DateTime.Now.Year %> - Quiet Luxury.</p>
+        <!-- Global floating Proceed to Checkout -->
+        <asp:UpdatePanel ID="UpdatePanelGlobalCheckout" runat="server" UpdateMode="Conditional">
+            <ContentTemplate>
+                <div id="globalCheckoutTrigger" runat="server" class="fixed bottom-12 right-12 z-[55]" visible="false">
+                    <a href="Checkout.aspx" class="flex items-center bg-black text-white px-10 py-5 rounded-sm shadow-2xl hover:bg-black/90 transition-all">
+                        <span class="font-bold tracking-[0.4em] text-[9px] uppercase">Review & Checkout</span>
+                    </a>
                 </div>
-                <div class="flex space-x-6">
-                    <a href="#" class="text-sm text-crown-cream/80 hover:text-crown-cyan transition-colors">Instagram</a>
-                    <a href="#" class="text-sm text-crown-cream/80 hover:text-crown-cyan transition-colors">Terms</a>
-                    <a href="#" class="text-sm text-crown-cream/80 hover:text-crown-cyan transition-colors">Privacy</a>
+            </ContentTemplate>
+        </asp:UpdatePanel>
+
+        <!-- Minimalist Footer -->
+        <footer class="bg-black text-white py-24 mt-32">
+            <div class="max-w-7xl mx-auto px-12 flex flex-col md:flex-row justify-between items-start">
+                <div class="space-y-6">
+                    <span class="font-display text-4xl font-bold tracking-tighter">C&B</span>
+                    <p class="text-[10px] tracking-[0.3em] uppercase text-white/40">&copy; <%: DateTime.Now.Year %> International Collective</p>
+                </div>
+                <div class="flex flex-col space-y-4 mt-12 md:mt-0 text-[10px] font-bold tracking-[0.3em] uppercase">
+                    <a href="#" class="hover:text-white/50 transition-colors">Archives</a>
+                    <a href="#" class="hover:text-white/50 transition-colors">Manifesto</a>
+                    <a href="#" class="hover:text-white/50 transition-colors">Privacy</a>
                 </div>
             </div>
         </footer>
+
+        <!-- Side Drawer: Carbon Style -->
+        <div id="cartOverlay" onclick="toggleCart()" class="overlay"></div>
+
+        <aside id="sideCart" class="cart-drawer">
+            <div class="p-4 md:p-8 flex justify-between items-center border-b border-[#E0E0E0]">
+                <h2 class="productive-label">Selected Items</h2>
+                <button type="button" onclick="toggleCart()" class="p-2 hover:bg-[#F4F4F4]">
+                    <svg class="w-5 h-5 text-[#525252]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto p-4 md:p-8 space-y-8">
+                <asp:UpdatePanel ID="UpdatePanelCartItems" runat="server" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <asp:Repeater ID="CartRepeater" runat="server">
+                            <ItemTemplate>
+                                <div class="flex items-start justify-between group">
+                                    <div class="flex items-center space-x-4">
+                                        <img src='<%# Eval("ImageUrl") %>' alt='<%# Eval("ProductName") %>' class="w-16 h-16 bg-[#F4F4F4] object-contain" />
+                                        <div class="space-y-1">
+                                            <p class="text-xs font-semibold uppercase tracking-wider text-black"><%# Eval("ProductName") %></p>
+                                            <p class="text-[10px] text-[#525252] uppercase"><%# Eval("Quantity") %> Unit(s)</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs font-bold text-black"><%# Eval("Total", "{0:C}") %></p>
+                                </div>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                        <asp:PlaceHolder ID="EmptyCartPlaceholder" runat="server">
+                            <div class="py-24 text-center">
+                                <p class="productive-label opacity-30">Archive empty</p>
+                            </div>
+                        </asp:PlaceHolder>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+
+            <asp:UpdatePanel ID="UpdatePanelSummary" runat="server" UpdateMode="Conditional">
+                <ContentTemplate>
+                    <div class="p-8 border-t border-[#E0E0E0] bg-[#F4F4F4] space-y-6">
+                        <div class="flex justify-between items-end">
+                            <span class="productive-label">Subtotal</span>
+                            <span class="text-2xl font-bold tracking-tighter tabular-nums"><asp:Literal ID="SubtotalLiteral" runat="server" Text="$0.00"></asp:Literal></span>
+                        </div>
+                        <a href="Checkout.aspx" class="btn-primary">
+                            <span>Proceed to Checkout</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </aside>
+
+    <script>
+        function toggleCart() {
+            const sideCart = document.getElementById('sideCart');
+            const overlay = document.getElementById('cartOverlay');
+            
+            if (!sideCart.classList.contains('active')) {
+                sideCart.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                sideCart.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+        </asp:ScriptManager>
     </form>
+
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>

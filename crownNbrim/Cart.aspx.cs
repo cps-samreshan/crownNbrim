@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using crownNbrim.Models;
 
 namespace crownNbrim
 {
@@ -22,7 +23,7 @@ namespace crownNbrim
             CartGridView.DataSource = cart;
             CartGridView.DataBind();
 
-            var total = cart.Sum(i => i.Price * i.Quantity);
+            var total = cart.Sum(i => i.Total);
             CartTotalLabel.Text = total.ToString("C");
             CheckoutPanel.Visible = cart.Any();
         }
@@ -39,6 +40,11 @@ namespace crownNbrim
                     {
                         cart.Remove(item);
                         Session["Cart"] = cart;
+                        
+                        // Update Master Page UI as well
+                        var master = (SiteMaster)this.Master;
+                        master.UpdateCartUI();
+                        
                         BindCart();
                     }
                 }
@@ -47,20 +53,7 @@ namespace crownNbrim
 
         private List<CartItem> GetCart()
         {
-            if (Session["Cart"] == null)
-            {
-                Session["Cart"] = new List<CartItem>();
-            }
-            return (List<CartItem>)Session["Cart"];
+            return Session["Cart"] as List<CartItem> ?? new List<CartItem>();
         }
-    }
-
-    public class CartItem
-    {
-        public int ProductId { get; set; }
-        public string ProductName { get; set; }
-        public decimal Price { get; set; }
-        public int Quantity { get; set; }
-        public decimal Total => Price * Quantity;
     }
 }

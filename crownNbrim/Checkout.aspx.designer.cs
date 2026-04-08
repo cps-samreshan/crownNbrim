@@ -11,104 +11,16 @@ namespace crownNbrim {
     
     
     public partial class Checkout {
-        
-        /// <summary>
-        /// OrderSuccessPanel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel OrderSuccessPanel;
-        
-        /// <summary>
-        /// OrderNumberLabel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label OrderNumberLabel;
-        
-        /// <summary>
-        /// CheckoutFormPanel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
+
+        protected global::System.Web.UI.UpdatePanel CheckoutUpdatePanel;
         protected global::System.Web.UI.WebControls.Panel CheckoutFormPanel;
-        
-        /// <summary>
-        /// FullNameTextBox control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox FullNameTextBox;
-        
-        /// <summary>
-        /// AddressTextBox control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox AddressTextBox;
-        
-        /// <summary>
-        /// CityTextBox control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox CityTextBox;
-        
-        /// <summary>
-        /// ZipTextBox control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox ZipTextBox;
-        
-        /// <summary>
-        /// EmailTextBox control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox EmailTextBox;
-        
-        /// <summary>
-        /// TotalItemsLabel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label TotalItemsLabel;
-        
-        /// <summary>
-        /// OrderTotalLabel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label OrderTotalLabel;
-        
-        /// <summary>
-        /// ConfirmOrderBtn control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button ConfirmOrderBtn;
+        protected global::System.Web.UI.WebControls.TextBox NameBox;
+        protected global::System.Web.UI.WebControls.TextBox AddressBox;
+        protected global::System.Web.UI.WebControls.TextBox CardBox;
+        protected global::System.Web.UI.WebControls.LinkButton PlaceOrderBtn;
+        protected global::System.Web.UI.WebControls.Repeater OrderItemsRepeater;
+        protected global::System.Web.UI.WebControls.Literal TotalLabel;
+        protected global::System.Web.UI.WebControls.Panel OrderSuccessPanel;
+        protected global::System.Web.UI.WebControls.Literal OrderNumberLiteral;
     }
 }
